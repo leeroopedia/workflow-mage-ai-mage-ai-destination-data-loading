@@ -1,0 +1,32 @@
+# Destination Data Loading Pipeline Configuration
+#
+# This file controls how the Singer target processes incoming messages.
+# Adjust these values to tune batch sizes, validation behavior, and
+# state persistence for your target system.
+
+# ─── Batch Processing ───────────────────────────────────────────────
+batch_processing: true
+maximum_batch_size_mb: 100   # Flush batch when accumulated record bytes reach this limit
+
+# ─── Target Connection ──────────────────────────────────────────────
+# Replace with your actual target system credentials.
+# These are passed to the Destination subclass via config.
+target:
+  type: "example"            # Target type identifier (e.g., "postgresql", "bigquery", "s3")
+  # host: "localhost"
+  # port: 5432
+  # database: "my_database"
+  # username: "user"
+  # password: "password"
+  # schema: "public"
+
+# ─── State Management ──────────────────────────────────────────────
+state_file_path: null        # Path to write state output (null = stdout)
+
+# ─── Stream Override Settings ──────────────────────────────────────
+# Inject static columns or extra partition keys into every record.
+# _streams:
+#   columns:
+#     _loaded_by: "mage_pipeline"
+#   partition_keys:
+#     - _loaded_by
